@@ -4,20 +4,22 @@
 
 //Include DHT11 Library
 #include <DHT11.h>
-#define GPIO_PIN
+#define GPIO_PIN 33
 
 //Create instance of dht object
 DHT11 dht11_sensor(GPIO_PIN);
+
+//Initialize Variables
+int temperature = 0;
+int humidity = 0;
+
+int output = 0;
 
 void setup() {
   //Initialize Serial Terminal Output 
   Serial.begin(115200);
 
-  //Initialize Variables
-  int temperature = 0;
-  int humidity = 0;
-
-  int output = 0;
+  
 }
 
 void loop() {
@@ -30,14 +32,16 @@ void loop() {
   output = dht11_sensor.readTemperatureHumidity(temperature, humidity);
 
   //Check if an error occured
-  if (output == true){
+  if (output == 0){
     //Output results to terminal
     Serial.printf("Temperature: %d, Humidity: %d \n", temperature, humidity);
+    
   }
   else{
     Serial.println("Error Occured");
+    Serial.println(DHT11::getErrorString(output));
   }
-
+  
   //temp delay
   delay(1000);
 }
