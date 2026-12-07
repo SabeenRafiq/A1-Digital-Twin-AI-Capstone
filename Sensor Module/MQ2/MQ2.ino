@@ -2,9 +2,10 @@
 // Reference: header file https://github.com/labay11/MQ-2-sensor-library/blob/master/src/MQ2.h 
 
 
-//Include MQ2 Library
-#include <MQ2.h>
-#define GPIO_PIN
+//Initialize Variables
+float lpg_reading = 0;
+float co_reading = 0;
+float smoke_reading = 0;
 
 //Create instance of mq2 object
 MQ2 mq2_sensor(GPIO_PIN);
@@ -14,12 +15,7 @@ void setup() {
   Serial.begin(115200);
 
   //Initialize & Calibrate Sensor
-  mq2_sensor.begin();
-
-  //Initialize Variables
-  float lpg_reading = 0;
-  float co_reading = 0;
-  float smoke_reading = 0;
+  mq2_sensor.begin();  
 }
 
 void loop() {
