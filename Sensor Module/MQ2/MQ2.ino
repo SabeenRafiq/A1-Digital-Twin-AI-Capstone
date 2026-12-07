@@ -1,6 +1,9 @@
 // SYSC 4907 - MQ2 Gas Sensor
 // Reference: header file https://github.com/labay11/MQ-2-sensor-library/blob/master/src/MQ2.h 
 
+//Include MQ2 Library
+#include <MQ2.h>
+#define GPIO_PIN_MQ2 32
 
 //Initialize Variables
 float lpg_reading = 0;
