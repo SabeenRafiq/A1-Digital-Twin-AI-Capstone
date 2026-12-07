@@ -3,7 +3,7 @@
 
 //Include MQ2 Library
 #include <MQ2.h>
-#define GPIO_PIN_MQ2 32
+#define GPIO_PIN 32
 
 //Initialize Variables
 float lpg_reading = 0;
